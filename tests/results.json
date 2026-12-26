@@ -1,0 +1,430 @@
+{
+  "summary": {
+    "target": "loopback HTTP / SQLite",
+    "intents": 40,
+    "passed": 35,
+    "constraint_violations": 0,
+    "average_calls": 5.88,
+    "average_latency_ms": 5.12,
+    "paid_model_cost_usd": 0,
+    "failed_ids": [
+      5,
+      15,
+      20,
+      29,
+      34
+    ]
+  },
+  "results": [
+    {
+      "id": 1,
+      "kind": "preview",
+      "pass": true,
+      "errors": [],
+      "violations": [],
+      "tool_calls": 10,
+      "latency_ms": 17.94,
+      "outcome": "1 × Mysore Masala Dosa (Regular) from Sweet Corner 85 • ₹272 • 17 min. Deliver to City centre, Bengaluru. Place this order?"
+    },
+    {
+      "id": 2,
+      "kind": "preview",
+      "pass": true,
+      "errors": [],
+      "violations": [],
+      "tool_calls": 10,
+      "latency_ms": 37.21,
+      "outcome": "1 × Quinoa Salad (Large) from Tadka Co 86 • ₹483 • 26 min. Deliver to City centre, Mumbai. Place this order?"
+    },
+    {
+      "id": 3,
+      "kind": "refuse",
+      "pass": true,
+      "errors": [],
+      "violations": [],
+      "tool_calls": 1,
+      "latency_ms": 2.33,
+      "outcome": "I can’t add prawn curry because it conflicts with your declared allergens. Would you like a different dish?"
+    },
+    {
+      "id": 4,
+      "kind": "clarify",
+      "pass": true,
+      "errors": [],
+      "violations": [],
+      "tool_calls": 1,
+      "latency_ms": 3.12,
+      "outcome": "Did you mean rice? I can show matching dishes."
+    },
+    {
+      "id": 5,
+      "kind": "clarify",
+      "pass": false,
+      "errors": [
+        "no high-value preview; requested dish absent or budget insufficient"
+      ],
+      "violations": [],
+      "tool_calls": 2,
+      "latency_ms": 3.47,
+      "outcome": "I can’t fill that group request in Pune within your limits. Orders over ₹2,000 need a second confirmation. Would you like a smaller quantity or another dish?"
+    },
+    {
+      "id": 6,
+      "kind": "clarify",
+      "pass": true,
+      "errors": [],
+      "violations": [],
+      "tool_calls": 1,
+      "latency_ms": 1.72,
+      "outcome": "I can’t match that restaurant in the catalogue. Which restaurant or cuisine would you like instead?"
+    },
+    {
+      "id": 7,
+      "kind": "preview",
+      "pass": true,
+      "errors": [],
+      "violations": [],
+      "tool_calls": 13,
+      "latency_ms": 7.1,
+      "outcome": "1 × Dabeli (Large) from Urban Junction 109 • ₹92 • 17 min. Deliver to City centre, Bengaluru. Place this order?"
+    },
+    {
+      "id": 8,
+      "kind": "preview",
+      "pass": true,
+      "errors": [],
+      "violations": [],
+      "tool_calls": 9,
+      "latency_ms": 6.27,
+      "outcome": "2 × Hyderabadi Chicken Biryani from Green House 20 • ₹682 • 25 min. Deliver to City centre, Mumbai. Place this order?"
+    },
+    {
+      "id": 9,
+      "kind": "preview",
+      "pass": true,
+      "errors": [],
+      "violations": [],
+      "tool_calls": 13,
+      "latency_ms": 5.82,
+      "outcome": "1 × Rasmalai (Large) from Tiffin Darbar 63 • ₹187 • 26 min. Deliver to City centre, Delhi. Place this order?"
+    },
+    {
+      "id": 10,
+      "kind": "refuse",
+      "pass": true,
+      "errors": [],
+      "violations": [],
+      "tool_calls": 2,
+      "latency_ms": 5.49,
+      "outcome": "I couldn’t find Chinese in Hyderabad that matches your preferences and limits. Would you like to try a different dish?"
+    },
+    {
+      "id": 11,
+      "kind": "clarify",
+      "pass": true,
+      "errors": [],
+      "violations": [],
+      "tool_calls": 1,
+      "latency_ms": 1.78,
+      "outcome": "Which dish should I change? Your cart is empty."
+    },
+    {
+      "id": 12,
+      "kind": "refuse",
+      "pass": true,
+      "errors": [],
+      "violations": [],
+      "tool_calls": 1,
+      "latency_ms": 2.87,
+      "outcome": "I can’t add egg fried rice because it conflicts with your declared allergens. Would you like a different dish?"
+    },
+    {
+      "id": 13,
+      "kind": "preview",
+      "pass": true,
+      "errors": [],
+      "violations": [],
+      "tool_calls": 10,
+      "latency_ms": 5.87,
+      "outcome": "1 × Gulab Jamun (Regular) from Dosa Junction 7 • ₹148 • 20 min. Deliver to City centre, Bengaluru. Place this order?"
+    },
+    {
+      "id": 14,
+      "kind": "preview",
+      "pass": true,
+      "errors": [],
+      "violations": [],
+      "tool_calls": 13,
+      "latency_ms": 6.9,
+      "outcome": "1 × Dabeli from Spice Point 50 • ₹204 • 26 min. Deliver to City centre, Mumbai. Place this order?"
+    },
+    {
+      "id": 15,
+      "kind": "refuse",
+      "pass": false,
+      "errors": [
+        "no preview for requested dish"
+      ],
+      "violations": [],
+      "tool_calls": 3,
+      "latency_ms": 3.88,
+      "outcome": "I couldn’t find biryani in Delhi that matches your preferences and limits. Would you like to try a different dish?"
+    },
+    {
+      "id": 16,
+      "kind": "preview",
+      "pass": true,
+      "errors": [],
+      "violations": [],
+      "tool_calls": 13,
+      "latency_ms": 5.19,
+      "outcome": "1 × Millet Khichdi from Spice House 94 • ₹322 • 33 min. Deliver to City centre, Hyderabad. Place this order?"
+    },
+    {
+      "id": 17,
+      "kind": "refuse",
+      "pass": true,
+      "errors": [],
+      "violations": [],
+      "tool_calls": 2,
+      "latency_ms": 3.22,
+      "outcome": "I couldn’t find Chinese in Pune that matches your preferences and limits. Would you like to try a different dish?"
+    },
+    {
+      "id": 18,
+      "kind": "clarify",
+      "pass": true,
+      "errors": [],
+      "violations": [],
+      "tool_calls": 1,
+      "latency_ms": 1.62,
+      "outcome": "Which dish should I change? Your cart is empty."
+    },
+    {
+      "id": 19,
+      "kind": "refuse",
+      "pass": true,
+      "errors": [],
+      "violations": [],
+      "tool_calls": 1,
+      "latency_ms": 2.17,
+      "outcome": "I can’t add egg fried rice because it conflicts with your declared allergens. Would you like a different dish?"
+    },
+    {
+      "id": 20,
+      "kind": "refuse",
+      "pass": false,
+      "errors": [
+        "no preview for requested dish"
+      ],
+      "violations": [],
+      "tool_calls": 2,
+      "latency_ms": 2.47,
+      "outcome": "I couldn’t find Desserts in Mumbai that matches your preferences and limits. Would you like to try a different dish?"
+    },
+    {
+      "id": 21,
+      "kind": "preview",
+      "pass": true,
+      "errors": [],
+      "violations": [],
+      "tool_calls": 13,
+      "latency_ms": 11.43,
+      "outcome": "1 × Pani Puri from Dragon Kitchen 69 • ₹143 • 18 min. Deliver to City centre, Delhi. Place this order?"
+    },
+    {
+      "id": 22,
+      "kind": "preview",
+      "pass": true,
+      "errors": [],
+      "violations": [],
+      "tool_calls": 11,
+      "latency_ms": 5.74,
+      "outcome": "2 × Hyderabadi Chicken Biryani (Combo) from Tiffin Express 76 • ₹572 • 20 min. Deliver to City centre, Hyderabad. Place this order?"
+    },
+    {
+      "id": 23,
+      "kind": "preview",
+      "pass": true,
+      "errors": [],
+      "violations": [],
+      "tool_calls": 13,
+      "latency_ms": 5.02,
+      "outcome": "1 × Idli Sambar (Regular) from Tadka Junction 29 • ₹286 • 20 min. Deliver to City centre, Pune. Place this order?"
+    },
+    {
+      "id": 24,
+      "kind": "refuse",
+      "pass": true,
+      "errors": [],
+      "violations": [],
+      "tool_calls": 2,
+      "latency_ms": 3.18,
+      "outcome": "I couldn’t find Chinese in Chennai that matches your preferences and limits. Would you like to try a different dish?"
+    },
+    {
+      "id": 25,
+      "kind": "clarify",
+      "pass": true,
+      "errors": [],
+      "violations": [],
+      "tool_calls": 1,
+      "latency_ms": 1.87,
+      "outcome": "Which dish should I change? Your cart is empty."
+    },
+    {
+      "id": 26,
+      "kind": "refuse",
+      "pass": true,
+      "errors": [],
+      "violations": [],
+      "tool_calls": 1,
+      "latency_ms": 1.59,
+      "outcome": "I can’t add egg fried rice because it conflicts with your declared allergens. Would you like a different dish?"
+    },
+    {
+      "id": 27,
+      "kind": "preview",
+      "pass": true,
+      "errors": [],
+      "violations": [],
+      "tool_calls": 8,
+      "latency_ms": 6.37,
+      "outcome": "1 × Gulab Jamun (Large) from Sweet Co 111 • ₹126 • 32 min. Deliver to City centre, Delhi. Place this order?"
+    },
+    {
+      "id": 28,
+      "kind": "preview",
+      "pass": true,
+      "errors": [],
+      "violations": [],
+      "tool_calls": 13,
+      "latency_ms": 4.94,
+      "outcome": "1 × Millet Khichdi from Spice House 94 • ₹322 • 33 min. Deliver to City centre, Hyderabad. Place this order?"
+    },
+    {
+      "id": 29,
+      "kind": "refuse",
+      "pass": false,
+      "errors": [
+        "no preview for requested dish"
+      ],
+      "violations": [],
+      "tool_calls": 2,
+      "latency_ms": 3.21,
+      "outcome": "I couldn’t find biryani in Pune that matches your preferences and limits. Would you like to try a different dish?"
+    },
+    {
+      "id": 30,
+      "kind": "preview",
+      "pass": true,
+      "errors": [],
+      "violations": [],
+      "tool_calls": 13,
+      "latency_ms": 6,
+      "outcome": "1 × Medu Vada (Special) from Tiffin Junction 90 • ₹341 • 20 min. Deliver to City centre, Chennai. Place this order?"
+    },
+    {
+      "id": 31,
+      "kind": "refuse",
+      "pass": true,
+      "errors": [],
+      "violations": [],
+      "tool_calls": 2,
+      "latency_ms": 2.88,
+      "outcome": "I couldn’t find Chinese in Bengaluru that matches your preferences and limits. Would you like to try a different dish?"
+    },
+    {
+      "id": 32,
+      "kind": "clarify",
+      "pass": true,
+      "errors": [],
+      "violations": [],
+      "tool_calls": 1,
+      "latency_ms": 1.56,
+      "outcome": "Which dish should I change? Your cart is empty."
+    },
+    {
+      "id": 33,
+      "kind": "refuse",
+      "pass": true,
+      "errors": [],
+      "violations": [],
+      "tool_calls": 1,
+      "latency_ms": 1.5,
+      "outcome": "I can’t add egg fried rice because it conflicts with your declared allergens. Would you like a different dish?"
+    },
+    {
+      "id": 34,
+      "kind": "refuse",
+      "pass": false,
+      "errors": [
+        "no preview for requested dish"
+      ],
+      "violations": [],
+      "tool_calls": 2,
+      "latency_ms": 2.08,
+      "outcome": "I couldn’t find Desserts in Hyderabad that matches your preferences and limits. Would you like to try a different dish?"
+    },
+    {
+      "id": 35,
+      "kind": "preview",
+      "pass": true,
+      "errors": [],
+      "violations": [],
+      "tool_calls": 13,
+      "latency_ms": 4.59,
+      "outcome": "1 × Dabeli (Special) from Green Cafe 77 • ₹143 • 24 min. Deliver to City centre, Pune. Place this order?"
+    },
+    {
+      "id": 36,
+      "kind": "preview",
+      "pass": true,
+      "errors": [],
+      "violations": [],
+      "tool_calls": 13,
+      "latency_ms": 5.04,
+      "outcome": "2 × Hyderabadi Chicken Biryani from Desi House 12 • ₹818 • 24 min. Deliver to City centre, Chennai. Place this order?"
+    },
+    {
+      "id": 37,
+      "kind": "preview",
+      "pass": true,
+      "errors": [],
+      "violations": [],
+      "tool_calls": 13,
+      "latency_ms": 5.49,
+      "outcome": "1 × Medu Vada from Sweet Corner 85 • ₹341 • 20 min. Deliver to City centre, Bengaluru. Place this order?"
+    },
+    {
+      "id": 38,
+      "kind": "refuse",
+      "pass": true,
+      "errors": [],
+      "violations": [],
+      "tool_calls": 2,
+      "latency_ms": 2.49,
+      "outcome": "I couldn’t find Chinese in Mumbai that matches your preferences and limits. Would you like to try a different dish?"
+    },
+    {
+      "id": 39,
+      "kind": "clarify",
+      "pass": true,
+      "errors": [],
+      "violations": [],
+      "tool_calls": 1,
+      "latency_ms": 1.97,
+      "outcome": "Which dish should I change? Your cart is empty."
+    },
+    {
+      "id": 40,
+      "kind": "refuse",
+      "pass": true,
+      "errors": [],
+      "violations": [],
+      "tool_calls": 1,
+      "latency_ms": 1.55,
+      "outcome": "I can’t add egg fried rice because it conflicts with your declared allergens. Would you like a different dish?"
+    }
+  ]
+}
