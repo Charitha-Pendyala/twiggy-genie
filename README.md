@@ -4,6 +4,15 @@ Order simulated food from a web chat or a remote MCP client. The same eight type
 
 [Architecture](ARCHITECTURE.md) · [Demo and interview guide](docs/WALKTHROUGH.md) · [Deployment and submission checklist](docs/SUBMISSION.md) · [Run data](tests/results.json)
 
+## Live app and evaluator links
+
+- **[Open Twiggy Genie](https://twiggy-genie.charithapendyala30.workers.dev/)** — simulated ordering, no platform login required. Use only fictional details.
+- **MCP:** `https://twiggy-genie.charithapendyala30.workers.dev/mcp` (Streamable HTTP, bearer token on every request)
+- **Test token:** `POST https://twiggy-genie.charithapendyala30.workers.dev/api/eval/token` (example below)
+- **[Health check](https://twiggy-genie.charithapendyala30.workers.dev/api/health)**
+
+Try **“Order paneer biryani”** in Hyderabad, then **“make it two”**. Verify the cart and price before replying **“yes”**. Try **“track my order”** or use the order panel. Refresh to check that the same session retains its order. A different guest should see a separate cart.
+
 ## Start locally
 
 Use Node 24 and npm. From the directory containing package.json:
@@ -16,23 +25,23 @@ npm start
 
 Open http://localhost:3000. The server applies the SQL migration on first boot. The JSON files in data/ are read-only seeds; the duplicate CSV exports are not needed. SQLite lives at `var/twiggy.sqlite` by default. Use `.env.example` for optional host, port and DB path overrides. The start script reads the process environment, not a file automatically. No network requests to an LLM.
 
-**Test logins.** You start with an isolated guest account. For a repeatable named login run `npm run demo` in another terminal against the running local app, or `npm run demo -- https://YOUR-HOST` against your own deployment. It prints a newly registered test email and unique password. Open the account menu → Sign in. Alternatively choose Create account and use your own test email and a 10–128 character password. Signing up creates a separate cart, not a guest-cart migration. No shared test password is committed.
+**Test logins.** You start with an isolated guest account. For a repeatable named login run `npm run demo` in another terminal against the running local app, or `npm run demo -- https://twiggy-genie.charithapendyala30.workers.dev` against your own deployment. It prints a newly registered test email and unique password. Open the account menu → Sign in. Alternatively choose Create account and use your own test email and a 10–128 character password. Signing up creates a separate cart, not a guest-cart migration. No shared test password is committed.
 
-Try Hyderabad, vegetarian, no allergens, no budget cap: “Order paneer biryani” → “make it two” → check the new total → “yes” → “track my order”. Try “my usual” to preview a repeat. “Something spicy under ₹400” then “swap it for something less spicy” exercises a different path.
+Try “my usual” to preview a repeat order. “Something spicy under ₹400” then “swap it for something less spicy” exercises the substitution flow.
 
 ## Evaluator token and remote MCP
 
-Set the base origin to your live HTTPS app for hosted tests. This local example creates a new, empty account every time:
+This command creates a fresh, isolated test account on the live app. For a local test replace the origin with `http://localhost:3000`:
 
 ```sh
-curl -sS -X POST http://localhost:3000/api/eval/token \
+curl -sS -X POST https://twiggy-genie.charithapendyala30.workers.dev/api/eval/token \
   -H 'Content-Type: application/json' \
   -d '{"diet":"veg","allergens":["peanut"],"city":"Hyderabad","budget":500}'
 ```
 
 Response: `{"token":"<opaque bearer>"}`. Send `Authorization: Bearer <token>` on every tool request. Accepted diets: `veg`, `jain`, `eggetarian`, `nonveg`. Optional `address` and paired `lat`, `lng`. Omit the budget for an uncapped test. Do not put a token in a URL, screenshot, repository or chat log.
 
-**Real client.** In a trusted client with custom headers, use Streamable HTTP at `https://YOUR-HOST/mcp` with that Authorization header, then list tools. For a shared web/MCP cart use Account → MCP connection in the app instead of minting a new account. The included SDK client in `tests/contract.test.mjs` connects, discovers typed input/output schemas and calls all eight tools. No desktop client or OAuth registration is required by the test program. Stateless HTTP POST responses use JSON; an authenticated GET is intentionally 405.
+**Real client.** In a trusted client with custom headers, use Streamable HTTP at `https://twiggy-genie.charithapendyala30.workers.dev/mcp` with that Authorization header, then list tools. For a shared web/MCP cart use Account → MCP connection in the app instead of minting a new account. The included SDK client in `tests/contract.test.mjs` connects, discovers typed input/output schemas and calls all eight tools. No desktop client or OAuth registration is required by the test program. Stateless HTTP POST responses use JSON; an authenticated GET is intentionally 405.
 
 ### Example manual run
 
@@ -60,12 +69,32 @@ npm test
 npm run eval
 npm run build
 npm run smoke
-npm run check-live -- https://YOUR-HOST
+npm run check-live -- https://twiggy-genie.charithapendyala30.workers.dev
 ```
 
 - `test` runs the contract suite; `eval` runs all prompts through the API handlers using a temporary SQLite database. Neither requires a running server.
 - `smoke` serves the built app on an ephemeral loopback port, checks the page and assets, and runs both suites. Set `REPORT=tests/results.json` before the smoke command to regenerate the checked-in report. Never point a test script at a host you do not own.
 - `check-live` takes an HTTPS origin only. It rejects anonymous redirects, runs client/API tests and every sample intent, and requires at least 35 completions, no measured violations and no transport failures. Some unit tests deliberately stay local, including clock and race fixtures. The check creates test accounts and simulated orders on the target; it does not verify hosting longevity, every browser interaction or hidden tests.
+
+### Production results — Cloudflare Workers + D1
+
+Run from the project root after `npm ci`. This creates isolated accounts and simulated orders on the deployed service.
+
+```sh
+npm run check-live -- https://twiggy-genie.charithapendyala30.workers.dev
+```
+
+The mixed suite passed **13/13** checks. The official MCP SDK connected at `/mcp`, discovered all eight typed tools and exercised them with separate bearer tokens. The account and chat tests used the public service. Pure logic, simulated-clock and concurrency fixtures stayed local.
+
+| Metric | Production HTTP run |
+| --- | ---: |
+| Public intents completed | 35 / 40 (87.5%) |
+| Detected constraint violations | 0 |
+| Mean tool calls per intent | 5.88 |
+| Mean cumulative chat API latency per intent | 368.62 ms |
+| Paid model cost | US$0 |
+
+Cases 5, 15, 20, 29 and 34 did not complete. The reasons are explained below. These are the public examples, not the competition's hidden tests. The time includes network calls from the test machine and will vary. The checked-in JSON is the local run, not this deployment measurement.
 
 ### Recorded run (local HTTP, Node 24, SQLite)
 
@@ -78,7 +107,7 @@ npm run check-live -- https://YOUR-HOST
 | Mean cumulative chat API latency per intent | 5.12 ms |
 | Paid model inference | US$0 |
 
-Each fixture gets a new token. The test posts the supplied request, checks the returned cart, suggestions and action against the source data and expectations, and sends approval for previews. Calls include those subsequent turns. Timing excludes signup, client rendering, animated streaming, user thinking time and public network latency. This is a local measurement, not a hosting benchmark. The grader checks specific observable outcomes, not every semantic nuance or real food safety. No external inference bill; compute and hosting are not included.
+Each fixture gets a new token. The test posts the supplied request, checks the returned cart, suggestions and action against the source data and expectations, and sends approval for previews. Calls include those subsequent turns. Local timing excludes signup, client rendering, animated streaming, user thinking time and public network latency. It is not a hosting benchmark. The grader checks specific observable outcomes, not every semantic nuance or real food safety. No external inference bill; compute and hosting are not included.
 
 **Failures, not waived:** #5 asks for ten paneer biryanis in Pune with a ₹400 budget and expects a high-value flow. Genie asks about alternatives instead of breaching the cap. #15 and #29 cannot match chicken biryani for two in Delhi and Pune. #20 and #34 have no matching dessert under ₹150 in Mumbai and Hyderabad. The agent asks before substituting, which does not complete those four orders. The high-value mechanism is tested independently using available food and a compatible budget. See `tests/results.json` for the actual replies.
 
@@ -88,10 +117,10 @@ Each fixture gets a new token. The test posts the supplied request, checks the r
 | --- | --- |
 | M1 | Signup/login, guest token, address, city, diet, exclusions, budget and user-scoped storage. |
 | M2 | Filtered catalogue, travel-based ETA, quantity edits, substitutions, tracking, cancellation and simulated delivery. |
-| M3 | Official MCP SDK, stateless Streamable HTTP at `/mcp`, bearer sessions, typed tools and confirmation gating. Tested with an SDK client locally, not a hosted assistant account. |
+| M3 | Official MCP SDK, stateless Streamable HTTP at `/mcp`, bearer sessions, typed tools and confirmation gating. Verified on Cloudflare with an MCP SDK client, not a hosted assistant account. |
 | M4 | English ordering, slot extraction, context, typo suggestions, swaps and explicit checkout. Genie uses shared in-process tool handlers, not a self-HTTP loop. It is a deterministic planner with local TF-IDF name retrieval, not an unrestricted LLM. Unseen paraphrases can fail. |
 | M5 | Profile and cart enforcement in commerce code, high-value gate, stripped merchant descriptions. Only declared metadata and conservative name tags are available; cannot verify ingredients or cross-contact. Simulation only. |
-| M6 | All 40 public intents and the checked-in run above. No hidden-test score claimed. |
+| M6 | All 40 public intents, the checked-in local run and the production run above. No hidden-test score claimed. |
 | Extras | Streamed text chunks and tool trace after planning, last-order memory with revalidation, SSE delivery status, some Hinglish phrases and optional browser speech input/output. Speech depends on browser permissions and was not tested with a physical microphone. No group checkout or live weather. |
 
 ### HTTP surface
@@ -100,17 +129,14 @@ Each fixture gets a new token. The test posts the supplied request, checks the r
 
 ## Hosting
 
-This is a dynamic single-process service, not a static website. See [deployment checklist](docs/SUBMISSION.md). Includes a Dockerfile and an optional render.yaml configuration for one instance with persistent storage. Review any hosting charges yourself before provisioning. Keep the database outside the repository and outside the build directory. This package contains no published URL or provisioned resources.
+The public app runs on **Cloudflare Workers with D1**. The browser loads the built React assets. `worker.mjs` sends `/api/*` and `/mcp` requests to `server/api.mjs`. The D1 binding named `DB` stores accounts, sessions, carts and simulated orders. The Worker creates missing tables and the unique email index on first use. A new deployment does not need to recreate the data.
+
+The local and production entry points share the same commerce rules, planner and MCP tools. The local entry point uses Node and a SQLite file. The Cloudflare entry point uses Web Requests and D1 instead of a local disk.
+
+To reproduce this setup, connect the repository in Workers & Pages, keep the project root at the repository root, use build command `npm run build` and deploy command `npx wrangler deploy`. The configuration is in `wrangler.jsonc`. Check that the Worker has a D1 binding named `DB`. If deploying to an existing database, verify the binding before deploying. Use the production hostname, not a preview wildcard or an alternate demo path, for remote checks.
 
 ## AI usage log
 
 - ChatGPT assisted with interpreting the supplied brief, authoring the React UI, server, planner, checkout state machine, adapters, tests, documentation and deployment templates. Image generation assisted with the mascot, food and cart artwork. The supplied catalogue, IDs, profile expectations and sample prompts were used for testing.
 - The development process used failing checks and manual interface review to refine swaps, restrictions across edits, preview isolation, typo handling and reporting. The intent answer key is not imported by the running service. No API key is required and no third-party LLM is called during ordering.
 - Before submission, the entrant should review, modify where appropriate, rerun the tests and describe their own contributions and actual deployment accurately. This file does not assert authorship or certify competition eligibility.
-
-## Public review demo and evaluation caveat
-
-[Open the demo](https://twiggy-genie-charitha.inspiringswan256.chatgpt.site) for a simulated web order. The frontend, token endpoint and eight bearer-authenticated tools were checked over HTTPS, but the preview host reserves `/mcp`. An SDK attempt with the evaluation token was rejected at that exact path. For this managed demo **only**, the tested alternate URL is `https://twiggy-genie-charitha.inspiringswan256.chatgpt.site/api/mcp`. This is not the required evaluation URL. For the portable service above, `/mcp` is the primary path and `/api/mcp` is an alias.
-
-The demo run using `npm run check-live -- https://twiggy-genie-charitha.inspiringswan256.chatgpt.site --demo` passed the 13-check mixed suite (SDK, auth and chat checks reached the remote host; pure logic and clock tests stayed local). The HTTP evaluation scored 35/40, with 0 checked constraint violations, 5.88 mean calls and 264.64 ms mean cumulative chat latency. No paid model cost. The demo uses the worker/D1 adapter, not the portable Node/SQLite server. **Run the same command on your independent public deployment without the demo flag to verify the exact required path.** Do not use an alternate route for scoring.
-
